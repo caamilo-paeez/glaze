@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi página</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Mi página</h1>
+  <div id="lista"></div>
+
+  <script>
+    // Cargamos los datos desde data.json
+    fetch("data.json")
+      .then(r => r.json())
+      .then(datos => {
+        const cont = document.getElementById("lista");
+        datos.items.forEach(item => {
+          cont.innerHTML += `
+            <div class="card">
+              <h3>${item.nombre}</h3>
+              <p>${item.nota}</p>
+            </div>`;
+        });
+      });
+  </script>
+</body>
+</html>
