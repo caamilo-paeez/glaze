@@ -1,32 +1,195 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mi página</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
-    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glazé Pastelería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ===== Colores de la marca (cámbialos aquí) ===== */
+  :root {
+    --azul: #cfe3f7;
+    --morado: #e4d9f6;
+    --blanco: #ffffff;
+    --negro: #1a1a1f;
+    --fuente-logo: "Fraunces", Georgia, serif;
+    --fuente-texto: "DM Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--fuente-texto); color: var(--negro); background: var(--blanco); }
+
+  /* ===== Portada con logo ===== */
+  .portada {
+    height: 100vh; display: grid; place-items: center;
+    background: linear-gradient(160deg, var(--azul), var(--morado) 70%, var(--blanco));
+  }
+  .logo-grande { line-height: 0; will-change: opacity, transform; }
+  .logo-grande img {
+    display: block; height: min(78vh, 600px); width: auto; max-width: 82vw; object-fit: contain;
+    filter: drop-shadow(0 0 28px rgba(255,255,255,.55)); /* halo suave para que se funda con el fondo */
+  }
+
+  /* ===== Barra de navegación ===== */
+  .barra {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    padding: .9rem clamp(1rem, 4vw, 3rem);
+    background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--negro);
+    transform: translateY(-100%); opacity: 0; pointer-events: none; /* lo controla el scroll en JS */
+  }
+  .barra .grupo { display: flex; gap: clamp(.8rem, 3vw, 2.2rem); }
+  .barra .grupo:last-child { justify-content: flex-end; }
+  .barra a { color: var(--negro); text-decoration: none; font-weight: 500; padding: .3rem 0; border-bottom: 2px solid transparent; }
+  .barra a:hover, .barra a:focus-visible { border-bottom-color: var(--negro); outline: none; }
+  .barra a.logo-barra { display: block; line-height: 0; padding: 0 clamp(.8rem, 3vw, 2.5rem); border-bottom: 0; }
+  .logo-barra img { display: block; height: 46px; width: auto; }
+
+  /* ===== Carrusel ===== */
+  .carrusel { position: relative; margin-top: 5rem; height: min(70vh, 560px); overflow: hidden; background: var(--morado); }
+  .slide {
+    position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+    padding: 2rem; background-size: cover; background-position: center;
+    opacity: 0; transition: opacity .8s ease;
+  }
+  .slide.activo { opacity: 1; }
+  .slide h2 { font-family: var(--fuente-logo); font-size: clamp(2.2rem, 7vw, 4.5rem); }
+  .slide p { margin-top: .6rem; font-size: 1.15rem; }
+  .puntos { position: absolute; bottom: 1rem; left: 0; right: 0; display: flex; justify-content: center; gap: .6rem; }
+  .puntos button {
+    width: 12px; height: 12px; border-radius: 50%; padding: 0; cursor: pointer;
+    border: 2px solid var(--negro); background: var(--blanco);
+  }
+  .puntos button.activo { background: var(--negro); }
+  .puntos button:focus-visible { outline: 2px solid var(--negro); outline-offset: 3px; }
+
+  .flecha {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+    width: 48px; height: 48px; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; padding: 0;
+    border: 2px solid var(--negro); background: var(--blanco); color: var(--negro);
+    transition: background .2s, color .2s;
+  }
+  .flecha:hover, .flecha:focus-visible { background: var(--negro); color: var(--blanco); outline: none; }
+  .flecha.izq { left: clamp(.6rem, 3vw, 2rem); }
+  .flecha.der { right: clamp(.6rem, 3vw, 2rem); }
+  .flecha svg { width: 22px; height: 22px; }
+  @media (max-width: 560px) { .flecha { width: 40px; height: 40px; } }
+
+  /* Espacio temporal para poder bajar mientras armamos las demás secciones */
+  .pendiente { min-height: 60vh; display: grid; place-items: center; color: #6b6b78; }
+
+  @media (max-width: 560px) {
+    .barra a { font-size: .85rem; }
+    .logo-barra img { height: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .barra, .slide { transition: none; }
+  }
+</style>
 </head>
 <body>
-  <h1>Mi página</h1>
-  <div id="lista"></div>
 
-  <script>
-    // Cargamos los datos desde data.json
-    fetch("data.json")
-      .then(r => r.json())
-      .then(datos => {
-        const cont = document.getElementById("lista");
-        datos.items.forEach(item => {
-          cont.innerHTML += `
-            <div class="card">
-              <h3>${item.nombre}</h3>
-              <p>${item.nota}</p>
-            </div>`;
-        });
-      });
-  </script>
+<header class="barra" id="barra">
+  <nav class="grupo" id="menu-izq" aria-label="Principal"></nav>
+  <a class="logo-barra" href="#inicio" id="logo-barra" aria-label="Glazé, ir al inicio"><img src="img/logo-glaze-barra.png" alt="Glazé"></a>
+  <nav class="grupo" id="menu-der" aria-label="Secundario"></nav>
+</header>
+
+<section class="portada" id="inicio">
+  <h1 class="logo-grande" id="logo-grande"><img src="img/logo-glaze.png" alt="Glazé Pastelería"></h1>
+</section>
+
+<section class="carrusel" id="carrusel" aria-label="Productos y novedades"></section>
+
+<section class="pendiente" id="productos"><p>Aquí irán los productos.</p></section>
+
+<script>
+  // ===== 1. Cargar datos desde data.json =====
+  fetch("data.json")
+    .then(r => r.json())
+    .then(datos => { pintarMenu(datos.menu); pintarCarrusel(datos.carrusel); })
+    .catch(() => {
+      document.getElementById("carrusel").textContent =
+        "No se pudo cargar data.json. Abre la página con Live Server o desde GitHub Pages.";
+    });
+
+  // ===== 2. Menú: dos enlaces a cada lado del logo =====
+  function pintarMenu(menu) {
+    const mitad = Math.ceil(menu.length / 2);
+    const html = items => items.map(m => `<a href="${m.enlace}">${m.texto}</a>`).join("");
+    document.getElementById("menu-izq").innerHTML = html(menu.slice(0, mitad));
+    document.getElementById("menu-der").innerHTML = html(menu.slice(mitad));
+  }
+
+  // ===== 3. Carrusel automático cada 3 segundos =====
+  function pintarCarrusel(items) {
+    const cont = document.getElementById("carrusel");
+    const puntos = document.createElement("div");
+    puntos.className = "puntos";
+    let actual = 0, timer;
+
+    const slides = items.map((it, i) => {
+      const s = document.createElement("article");
+      s.className = "slide";
+      s.style.background = it.imagen
+        ? `url("${it.imagen}") center/cover`
+        : `linear-gradient(135deg, ${it.colores[0]}, ${it.colores[1]})`;
+      s.innerHTML = `<h2>${it.titulo}</h2><p>${it.texto}</p>`;
+      cont.appendChild(s);
+
+      const b = document.createElement("button");
+      b.setAttribute("aria-label", `Ir a ${it.titulo}`);
+      b.onclick = () => { mostrar(i); reiniciar(); };
+      puntos.appendChild(b);
+      return s;
+    });
+    cont.appendChild(puntos);
+
+    // Flechas anterior / siguiente
+    const icono = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+    [["izq", "Foto anterior", "M15 5l-7 7 7 7", -1], ["der", "Foto siguiente", "M9 5l7 7-7 7", 1]].forEach(([lado, texto, trazo, paso]) => {
+      const f = document.createElement("button");
+      f.className = `flecha ${lado}`;
+      f.setAttribute("aria-label", texto);
+      f.innerHTML = icono(trazo);
+      f.onclick = () => { mostrar((actual + paso + slides.length) % slides.length); reiniciar(); };
+      cont.appendChild(f);
+    });
+
+    function mostrar(n) {
+      actual = n;
+      slides.forEach((s, i) => s.classList.toggle("activo", i === n));
+      [...puntos.children].forEach((p, i) => p.classList.toggle("activo", i === n));
+    }
+    function reiniciar() { clearInterval(timer); timer = setInterval(() => mostrar((actual + 1) % slides.length), 3000); }
+
+    mostrar(0);
+    reiniciar();
+  }
+
+  // ===== 4. Al bajar: el logo se desvanece y aparece la barra =====
+  const logo = document.getElementById("logo-grande");
+  const barra = document.getElementById("barra");
+  function alScroll() {
+    const alto = window.innerHeight;
+    const y = window.scrollY;
+    logo.style.opacity = Math.max(0, 1 - y / (alto * 0.55));
+    logo.style.transform = `translateY(${y * 0.25}px)`;
+
+    // La barra baja y se aclara poco a poco entre el 30% y el 75% de la portada
+    const inicio = alto * 0.30, fin = alto * 0.75;
+    const p = Math.min(1, Math.max(0, (y - inicio) / (fin - inicio)));
+    barra.style.opacity = p;
+    barra.style.transform = `translateY(${(p - 1) * 100}%)`;
+    barra.style.pointerEvents = p > 0.9 ? "auto" : "none";
+  }
+  window.addEventListener("scroll", alScroll, { passive: true });
+  alScroll();
+</script>
 </body>
 </html>

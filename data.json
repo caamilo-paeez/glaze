@@ -1,6 +1,29 @@
 {
-  "items": [
-    { "nombre": "Ejemplo 1", "nota": "Primera anotación" },
-    { "nombre": "Ejemplo 2", "nota": "Segunda anotación" }
+  "marca": "Glaze",
+  "menu": [
+    { "texto": "Productos", "enlace": "#productos" },
+    { "texto": "Novedades", "enlace": "#novedades" },
+    { "texto": "Quienes somos", "enlace": "#quienes-somos" },
+    { "texto": "Contactanos", "enlace": "#contacto" }
+  ],
+  "carrusel": [
+    {
+      "titulo": "Pasteles",
+      "texto": "Para cumpleaños, grados y cualquier excusa.",
+      "imagen": null,
+      "colores": ["#cfe3f7", "#e4d9f6"]
+    },
+    {
+      "titulo": "Galletas",
+      "texto": "Horneadas cada mañana.",
+      "imagen": null,
+      "colores": ["#e4d9f6", "#f6f2ff"]
+    },
+    {
+      "titulo": "Novedades",
+      "texto": "Sabores nuevos de temporada.",
+      "imagen": null,
+      "colores": ["#d3ecf5", "#cfd9f7"]
+    }
   ]
 }
