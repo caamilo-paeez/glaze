@@ -1,29 +1,104 @@
 {
   "marca": "Glaze",
   "menu": [
-    { "texto": "Productos", "enlace": "#productos" },
-    { "texto": "Novedades", "enlace": "#novedades" },
-    { "texto": "Quienes somos", "enlace": "#quienes-somos" },
-    { "texto": "Contactanos", "enlace": "#contacto" }
+    {
+      "texto": "Productos",
+      "enlace": "#productos"
+    },
+    {
+      "texto": "Novedades",
+      "enlace": "#novedades"
+    },
+    {
+      "texto": "Quienes somos",
+      "enlace": "#quienes-somos"
+    },
+    {
+      "texto": "Contactanos",
+      "enlace": "#contacto"
+    }
   ],
   "carrusel": [
     {
+      "titulo": "Temporada",
+      "texto": "Navidad 2026",
+      "imagen": "img/carrusel/navidad_2.jpeg",
+      "colores": ["#cfe3f7", "#e4d9f6"],
+      "colorTexto": "#f0f8ff"
+    },
+    {
+      "titulo": "Temporada",
+      "texto": "Navidad 2026",
+      "imagen": "img/carrusel/navidad_3.jpeg",
+      "colores": ["#cfe3f7", "#e4d9f6"],
+      "colorTexto": "#f0f8ff"
+    },
+    {
+      "titulo": "Temporada",
+      "texto": "Navidad 2026",
+      "imagen": "img/carrusel/navidad_1.jpeg",
+      "colores": ["#cfe3f7", "#e4d9f6"],
+      "colorTexto": "#f0f8ff"
+    },
+    {
       "titulo": "Pasteles",
-      "texto": "Para cumpleaños, grados y cualquier excusa.",
-      "imagen": null,
-      "colores": ["#cfe3f7", "#e4d9f6"]
+      "texto": "Un sabor increible e único",
+      "imagen": "img/carrusel/torta_15.jpeg",
+      "colores": [
+        "#e4d9f6",
+        "#f6f2ff"
+      ],
+      "colorTexto": "#f0f8ff"
+    },
+    {
+      "titulo": "Pasteles Decorados",
+      "texto": "Hechos con el mayor cuidado y amor al detalle",
+      "imagen": "img/carrusel/torta_2.jpeg",
+      "colores": [
+        "#e4d9f6",
+        "#f6f2ff"
+      ],
+      "colorTexto": "#f0f8ff"
+    },
+    {
+      "titulo": "Pasteles Decorados",
+      "texto": "Hechos con el mayor cuidado y amor al detalle",
+      "imagen": "img/carrusel/decor_1.jpeg",
+      "colores": [
+        "#e4d9f6",
+        "#f6f2ff"
+      ],
+      "colorTexto": "#f0f8ff"
     },
     {
       "titulo": "Galletas",
-      "texto": "Horneadas cada mañana.",
-      "imagen": null,
-      "colores": ["#e4d9f6", "#f6f2ff"]
+      "texto": "Para compartir en familia",
+      "imagen": "img/carrusel/galleta_1.jpeg",
+      "colores": [
+        "#d3ecf5",
+        "#cfd9f7"
+      ],
+      "colorTexto": "#f0f8ff"
     },
     {
-      "titulo": "Novedades",
-      "texto": "Sabores nuevos de temporada.",
-      "imagen": null,
-      "colores": ["#d3ecf5", "#cfd9f7"]
+      "titulo": "Galletas",
+      "texto": "Para compartir en familia",
+      "imagen": "img/carrusel/galleta_2.jpeg",
+      "colores": [
+        "#d3ecf5",
+        "#cfd9f7"
+      ],
+      "colorTexto": "#f0f8ff"
+    },
+    {
+      "titulo": "Brownies",
+      "texto": "Endulzar el paladar",
+      "imagen": "img/carrusel/brownie_1.jpeg",
+      "colores": [
+        "#d3ecf5",
+        "#cfd9f7"
+      ],
+      "colorTexto": "#f0f8ff"
     }
   ]
 }

@@ -1,0 +1,54 @@
+{
+  "categorias": [
+    {
+      "nombre": "Pasteles",
+      "productos": [
+        {
+          "nombre": "Masas básicas",
+          "descripcion": "Bizcocho suave de distintos sabores: Naranja, Chocolate, Vainilla, Red Velvet o Limón.",
+          "fotos": ["img/productos/pastel_1.jpeg","img/productos/pastel_2.jpeg","img/productos/pastel_3.jpeg"]
+        },
+        {
+          "nombre": "Torta de chocolate",
+          "descripcion": "Tres capas de chocolate con cobertura brillante.",
+          "fotos": []
+        }
+      ]
+    },
+    {
+      "nombre": "Galletas",
+      "productos": [
+        {
+          "nombre": "Galletas con chips de chocolate",
+          "descripcion": "Crocantes por fuera y suaves por dentro, horneadas cada mañana.",
+          "fotos": []
+        },
+        {
+          "nombre": "Galletas decoradas",
+          "descripcion": "Con glaseado a mano, perfectas para regalar.",
+          "fotos": []
+        }
+      ]
+    },
+    {
+      "nombre": "Brownies",
+      "productos": [
+        {
+          "nombre": "Brownie clásico",
+          "descripcion": "Intenso en chocolate, con centro húmedo.",
+          "fotos": []
+        }
+      ]
+    },
+    {
+      "nombre": "Temporada",
+      "productos": [
+        {
+          "nombre": "Torta navideña",
+          "descripcion": "Sabores de la época, solo por tiempo limitado.",
+          "fotos": []
+        }
+      ]
+    }
+  ]
+}

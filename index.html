@@ -28,7 +28,7 @@
   }
   .logo-grande { line-height: 0; will-change: opacity, transform; }
   .logo-grande img {
-    display: block; height: min(78vh, 600px); width: auto; max-width: 82vw; object-fit: contain;
+    display: block; height: min(64vh, 500px); width: auto; max-width: 82vw; object-fit: contain;
     filter: drop-shadow(0 0 28px rgba(255,255,255,.55)); /* halo suave para que se funda con el fondo */
   }
 
@@ -46,19 +46,37 @@
   .barra a { color: var(--negro); text-decoration: none; font-weight: 500; padding: .3rem 0; border-bottom: 2px solid transparent; }
   .barra a:hover, .barra a:focus-visible { border-bottom-color: var(--negro); outline: none; }
   .barra a.logo-barra { display: block; line-height: 0; padding: 0 clamp(.8rem, 3vw, 2.5rem); border-bottom: 0; }
-  .logo-barra img { display: block; height: 46px; width: auto; }
+  .logo-barra img { display: block; height: 58px; width: auto; }
 
   /* ===== Carrusel ===== */
-  .carrusel { position: relative; margin-top: 5rem; height: min(70vh, 560px); overflow: hidden; background: var(--morado); }
+  .carrusel { position: relative; margin-top: 5.8rem; height: min(70vh, 560px); overflow: hidden; background: var(--morado); }
   .slide {
     position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
-    padding: 2rem; background-size: cover; background-position: center;
-    opacity: 0; transition: opacity .8s ease;
+    padding: 2rem; overflow: hidden; background: var(--morado);
+    opacity: 0; transition: opacity .9s ease;
   }
-  .slide.activo { opacity: 1; }
+  .slide.activo { opacity: 1; z-index: 1; }
+
+  /* Fondo (foto o degradado): se desliza y hace un zoom suave al entrar */
+  .fondo {
+    position: absolute; inset: 0 -10%; background-size: cover; background-position: center;
+    transform: translateX(var(--x, 0%)) scale(1.07);
+    transition: transform 1.2s cubic-bezier(.22, .61, .36, 1);
+  }
+  .slide.activo .fondo { transform: translateX(0) scale(1); }
+
+  /* Texto: sube y aparece un instante después de la foto */
+  .contenido {
+    position: relative; z-index: 1; opacity: 0; transform: translateY(18px);
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .slide.activo .contenido { opacity: 1; transform: none; transition: opacity .7s ease .4s, transform .7s ease .4s; }
+  .slide.con-foto .contenido { text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+
+  /* ===== Tamaño del texto del carrusel (cámbialo aquí) ===== */
   .slide h2 { font-family: var(--fuente-logo); font-size: clamp(2.2rem, 7vw, 4.5rem); }
-  .slide p { margin-top: .6rem; font-size: 1.15rem; }
-  .puntos { position: absolute; bottom: 1rem; left: 0; right: 0; display: flex; justify-content: center; gap: .6rem; }
+  .slide p  { margin-top: .6rem; font-size: 1.15rem; }
+  .puntos { position: absolute; bottom: 1rem; left: 0; right: 0; z-index: 2; display: flex; justify-content: center; gap: .6rem; }
   .puntos button {
     width: 12px; height: 12px; border-radius: 50%; padding: 0; cursor: pointer;
     border: 2px solid var(--negro); background: var(--blanco);
@@ -79,16 +97,107 @@
   .flecha svg { width: 22px; height: 22px; }
   @media (max-width: 560px) { .flecha { width: 40px; height: 40px; } }
 
+  /* ===== Productos ===== */
+  .productos { scroll-margin-top: 90px; }
+  .tabs {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem;
+    padding: 1rem; background: var(--azul); border-block: 2px solid var(--negro);
+  }
+  .tab {
+    font: 500 1rem var(--fuente-texto); color: var(--negro); cursor: pointer;
+    padding: .55rem 1.4rem; border-radius: 999px; border: 2px solid var(--negro); background: var(--blanco);
+    transition: background .2s, color .2s, transform .2s;
+  }
+  .tab:hover { background: var(--morado); transform: translateY(-2px); }
+  .tab.activo { background: var(--negro); color: var(--blanco); }
+  .tab:focus-visible { outline: 3px solid var(--morado); outline-offset: 2px; }
+
+  .lista {
+    max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.2rem 4.5rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr)); gap: 1.6rem;
+  }
+  .vacio { text-align: center; color: #6b6b78; grid-column: 1 / -1; }
+
+  .producto {
+    display: grid; grid-template-columns: 300px 1fr; gap: 1.3rem; align-items: center;
+    padding: .8rem; background: var(--blanco); cursor: pointer;
+    border: 2px solid var(--negro); border-radius: 20px; box-shadow: 6px 6px 0 var(--morado);
+    animation: aparece .5s ease both; transition: transform .25s, box-shadow .25s;
+  }
+  .producto:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--azul); }
+  .producto .foto {
+    width: 100%; aspect-ratio: 1; padding: 0; border: 0; cursor: pointer; overflow: hidden;
+    border-radius: 14px; background: var(--morado); display: block;
+  }
+  .producto .foto:focus-visible { outline: 3px solid var(--negro); outline-offset: 3px; }
+  .producto img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+  .producto:hover img { transform: scale(1.06); }
+  .info { padding: .4rem .6rem .4rem 0; }
+  .info h3 { font-family: var(--fuente-logo); font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; }
+  .info p { margin-top: .6rem; color: #4a4a58; line-height: 1.5; font-size: 1.05rem; }
+  .ver { display: inline-block; margin-top: 1rem; font-weight: 500; border-bottom: 2px solid var(--negro); }
+
+  .sin-foto {
+    width: 100%; height: 100%; display: grid; place-items: center; text-align: center; padding: 1rem;
+    background: linear-gradient(135deg, var(--azul), var(--morado)); color: var(--negro); font-weight: 500;
+  }
+  @keyframes aparece { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  /* ===== Visor de fotos ===== */
+  .visor {
+    position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem;
+    background: rgba(26, 26, 31, .82); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s;
+  }
+  .visor.abierto { opacity: 1; visibility: visible; }
+  .visor-caja {
+    position: relative; width: min(100%, 880px); max-height: 94vh; overflow: auto; display: grid; gap: .9rem;
+    padding: 1rem; background: var(--blanco); border: 2px solid var(--negro); border-radius: 22px;
+    transform: scale(.96); transition: transform .3s ease;
+  }
+  .visor.abierto .visor-caja { transform: none; }
+  .visor-principal { position: relative; min-height: 240px; display: grid; place-items: center; background: var(--morado); border-radius: 14px; overflow: hidden; }
+  .lienzo { display: grid; place-items: center; width: 100%; }
+  .lienzo > * { animation: aparece .4s ease both; }
+  .lienzo img { max-width: 100%; max-height: min(62vh, 560px); object-fit: contain; display: block; }
+  .lienzo .sin-foto { width: min(100%, 520px); height: auto; aspect-ratio: 4 / 3; }
+  .cerrar {
+    position: absolute; top: 1.3rem; right: 1.3rem; z-index: 3; width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+    display: grid; place-items: center; padding: 0; border: 2px solid var(--negro); background: var(--blanco); color: var(--negro);
+  }
+  .cerrar:hover, .cerrar:focus-visible { background: var(--negro); color: var(--blanco); outline: none; }
+  .cerrar svg { width: 20px; height: 20px; }
+  .miniaturas { display: flex; gap: .5rem; overflow-x: auto; padding: 3px; }
+  .mini {
+    flex: 0 0 auto; width: 68px; height: 68px; padding: 0; overflow: hidden; cursor: pointer;
+    border: 2px solid transparent; border-radius: 10px; background: var(--morado); opacity: .65; transition: opacity .2s, border-color .2s;
+  }
+  .mini.activo { border-color: var(--negro); opacity: 1; }
+  .mini:hover { opacity: 1; }
+  .mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mini .sin-foto { font-size: .6rem; padding: .2rem; }
+  .visor-texto h3 { font-family: var(--fuente-logo); font-size: 1.8rem; }
+  .visor-texto p { margin-top: .4rem; color: #4a4a58; line-height: 1.5; }
+  .visor.una .flecha, .visor.una .miniaturas { display: none; }
+
+  @media (max-width: 640px) {
+    .producto { grid-template-columns: 1fr; }
+    .info { padding: .2rem .4rem .6rem; }
+    .lista { padding-top: 1.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .producto, .lienzo > *, .visor, .visor-caja { animation: none; transition: none; }
+  }
+
   /* Espacio temporal para poder bajar mientras armamos las demás secciones */
   .pendiente { min-height: 60vh; display: grid; place-items: center; color: #6b6b78; }
 
   @media (max-width: 560px) {
     .barra a { font-size: .85rem; }
-    .logo-barra img { height: 36px; }
+    .logo-barra img { height: 46px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .barra, .slide { transition: none; }
+    .barra, .slide, .fondo, .contenido { transition: none; }
   }
 </style>
 </head>
@@ -106,7 +215,26 @@
 
 <section class="carrusel" id="carrusel" aria-label="Productos y novedades"></section>
 
-<section class="pendiente" id="productos"><p>Aquí irán los productos.</p></section>
+<section class="productos" id="productos" aria-label="Productos">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Categorías de productos"></div>
+  <div class="lista" id="lista" role="tabpanel"></div>
+</section>
+
+<!-- Visor de fotos (se abre al hacer clic en un producto) -->
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-labelledby="visor-titulo" aria-hidden="true">
+  <div class="visor-caja">
+    <button type="button" class="cerrar" id="visor-cerrar" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="visor-principal">
+      <div class="lienzo" id="lienzo"></div>
+      <button type="button" class="flecha izq" id="v-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="flecha der" id="v-sig" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="miniaturas" id="miniaturas"></div>
+    <div class="visor-texto"><h3 id="visor-titulo"></h3><p id="visor-desc"></p></div>
+  </div>
+</div>
 
 <script>
   // ===== 1. Cargar datos desde data.json =====
@@ -135,16 +263,21 @@
 
     const slides = items.map((it, i) => {
       const s = document.createElement("article");
-      s.className = "slide";
-      s.style.background = it.imagen
+      s.className = "slide" + (it.imagen ? " con-foto" : "");
+      const fondo = it.imagen
         ? `url("${it.imagen}") center/cover`
         : `linear-gradient(135deg, ${it.colores[0]}, ${it.colores[1]})`;
-      s.innerHTML = `<h2>${it.titulo}</h2><p>${it.texto}</p>`;
+      // colorTexto (en data.json) cambia el color del texto de cada diapositiva
+      s.innerHTML = `<div class="fondo"></div>
+                     <div class="contenido" style="color:${it.colorTexto || "var(--negro)"}">
+                       <h2>${it.titulo}</h2><p>${it.texto}</p>
+                     </div>`;
+      s.querySelector(".fondo").style.background = fondo;   // por DOM, así las comillas de url("...") no rompen nada
       cont.appendChild(s);
 
       const b = document.createElement("button");
       b.setAttribute("aria-label", `Ir a ${it.titulo}`);
-      b.onclick = () => { mostrar(i); reiniciar(); };
+      b.onclick = () => { mostrar(i, i > actual ? 1 : -1); reiniciar(); };
       puntos.appendChild(b);
       return s;
     });
@@ -157,20 +290,136 @@
       f.className = `flecha ${lado}`;
       f.setAttribute("aria-label", texto);
       f.innerHTML = icono(trazo);
-      f.onclick = () => { mostrar((actual + paso + slides.length) % slides.length); reiniciar(); };
+      f.onclick = () => { mostrar((actual + paso + slides.length) % slides.length, paso); reiniciar(); };
       cont.appendChild(f);
     });
 
-    function mostrar(n) {
+    // dir = 1 (viene de la derecha) o -1 (viene de la izquierda)
+    function mostrar(n, dir = 1) {
+      if (n === actual && slides[n].classList.contains("activo")) return;
+      const sale = slides[actual], entra = slides[n];
+      if (sale !== entra) {
+        sale.querySelector(".fondo").style.setProperty("--x", `${-dir * 10}%`);  // se va hacia el lado contrario
+        sale.classList.remove("activo");
+      }
+      const fondo = entra.querySelector(".fondo");
+      fondo.style.transition = "none";                         // coloca la foto a un lado sin animar
+      fondo.style.setProperty("--x", `${dir * 10}%`);
+      void fondo.offsetWidth;                                  // fuerza a aplicar ese cambio
+      fondo.style.transition = "";
+      entra.classList.add("activo");                           // ahora sí anima hasta el centro
       actual = n;
-      slides.forEach((s, i) => s.classList.toggle("activo", i === n));
       [...puntos.children].forEach((p, i) => p.classList.toggle("activo", i === n));
     }
-    function reiniciar() { clearInterval(timer); timer = setInterval(() => mostrar((actual + 1) % slides.length), 3000); }
+    function reiniciar() { clearInterval(timer); timer = setInterval(() => mostrar((actual + 1) % slides.length, 1), 3000); }
 
     mostrar(0);
     reiniciar();
   }
+
+  // ===== 5. Productos por categoría + visor de fotos =====
+  const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const SIN_FOTO = '<div class="sin-foto"><span>Foto próximamente</span></div>';
+
+  // Devuelve <img> o un recuadro de relleno si no hay foto
+  const imagen = (src, alt) => src ? `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">` : SIN_FOTO;
+  // Si una foto no carga (ruta mal escrita), pone el relleno en su lugar
+  function ponerRelleno(cont) {
+    cont.querySelectorAll("img").forEach(im => im.addEventListener("error", () => {
+      const d = document.createElement("div"); d.innerHTML = SIN_FOTO; im.replaceWith(d.firstChild);
+    }));
+  }
+
+  fetch("productos.json")
+    .then(r => r.json())
+    .then(d => iniciarProductos(d.categorias))
+    .catch(() => {
+      document.getElementById("lista").textContent =
+        "No se pudo cargar productos.json. Abre la página con Live Server o desde el link publicado.";
+    });
+
+  function iniciarProductos(categorias) {
+    const tabs = document.getElementById("tabs");
+    const lista = document.getElementById("lista");
+
+    categorias.forEach((c, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "tab"; b.textContent = c.nombre;
+      b.setAttribute("role", "tab");
+      b.onclick = () => mostrarCategoria(i);
+      tabs.appendChild(b);
+    });
+
+    function tarjeta(p, k) {
+      const n = (p.fotos || []).length;
+      return `<article class="producto" style="animation-delay:${k * 70}ms">
+        <button type="button" class="foto" aria-label="Ver fotos de ${esc(p.nombre)}">${imagen((p.fotos || [])[0], p.nombre)}</button>
+        <div class="info">
+          <h3>${esc(p.nombre)}</h3>
+          <p>${esc(p.descripcion)}</p>
+          <span class="ver">${n > 1 ? `Ver ${n} fotos` : "Ver foto"} →</span>
+        </div>
+      </article>`;
+    }
+
+    function mostrarCategoria(i) {
+      [...tabs.children].forEach((b, k) => { b.classList.toggle("activo", k === i); b.setAttribute("aria-selected", k === i); });
+      const prods = categorias[i].productos || [];
+      lista.innerHTML = prods.length ? prods.map(tarjeta).join("") : '<p class="vacio">Pronto habrá productos aquí.</p>';
+      lista.querySelectorAll(".producto").forEach((el, k) => el.addEventListener("click", () => abrirVisor(prods[k], el)));
+      ponerRelleno(lista);
+    }
+    mostrarCategoria(0);
+  }
+
+  // --- Visor ---
+  const visor = document.getElementById("visor");
+  const lienzo = document.getElementById("lienzo");
+  const miniaturas = document.getElementById("miniaturas");
+  let fotosV = [], idxV = 0, prodV = null, origenV = null;
+
+  function verFoto(i) {
+    idxV = (i + fotosV.length) % fotosV.length;
+    lienzo.innerHTML = imagen(fotosV[idxV], prodV.nombre);
+    ponerRelleno(lienzo);
+    [...miniaturas.children].forEach((m, k) => m.classList.toggle("activo", k === idxV));
+  }
+  function abrirVisor(p, origen) {
+    prodV = p; origenV = origen.querySelector(".foto") || origen;
+    fotosV = (p.fotos && p.fotos.length) ? p.fotos : [null];
+    document.getElementById("visor-titulo").textContent = p.nombre;
+    document.getElementById("visor-desc").textContent = p.descripcion || "";
+    visor.classList.toggle("una", fotosV.length < 2);
+    miniaturas.innerHTML = fotosV.map((f, i) => `<button type="button" class="mini" aria-label="Ver foto ${i + 1}">${imagen(f, "")}</button>`).join("");
+    [...miniaturas.children].forEach((m, i) => m.addEventListener("click", () => verFoto(i)));
+    ponerRelleno(miniaturas);
+    verFoto(0);
+    visor.classList.add("abierto"); visor.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    document.getElementById("visor-cerrar").focus();
+  }
+  function cerrarVisor() {
+    visor.classList.remove("abierto"); visor.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (origenV) origenV.focus();
+  }
+  document.getElementById("visor-cerrar").onclick = cerrarVisor;
+  document.getElementById("v-ant").onclick = () => verFoto(idxV - 1);
+  document.getElementById("v-sig").onclick = () => verFoto(idxV + 1);
+  visor.addEventListener("click", e => { if (e.target === visor) cerrarVisor(); });
+  document.addEventListener("keydown", e => {
+    if (!visor.classList.contains("abierto")) return;
+    if (e.key === "Escape") cerrarVisor();
+    else if (e.key === "ArrowLeft" && fotosV.length > 1) verFoto(idxV - 1);
+    else if (e.key === "ArrowRight" && fotosV.length > 1) verFoto(idxV + 1);
+    else if (e.key === "Tab") {                       // mantiene el foco dentro del visor
+      const f = [...visor.querySelectorAll("button")].filter(b => b.offsetParent !== null);
+      if (!f.length) return;
+      const primero = f[0], ultimo = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+      else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+    }
+  });
 
   // ===== 4. Al bajar: el logo se desvanece y aparece la barra =====
   const logo = document.getElementById("logo-grande");
