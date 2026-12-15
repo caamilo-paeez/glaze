@@ -5,13 +5,23 @@
       "productos": [
         {
           "nombre": "Masas básicas",
-          "descripcion": "Bizcocho suave de distintos sabores: Naranja, Chocolate, Vainilla, Red Velvet o Limón.",
+          "descripcion": "Si deseas compartir para merendar, estas masas son la mejor opción! Sabores: Naranja, Chocolate, Vainilla, Red Velvet o Limón.",
           "fotos": ["img/productos/pastel_1.jpeg","img/productos/pastel_2.jpeg","img/productos/pastel_3.jpeg"]
         },
         {
-          "nombre": "Torta de chocolate",
-          "descripcion": "Tres capas de chocolate con cobertura brillante.",
-          "fotos": []
+          "nombre": "Torta vegana",
+          "descripcion": "Torta vegana de chocolate! Masa super humeda, con relleno de ganache de chocolate, a base de crema de coco!",
+          "fotos": ["img/productos/veg_1.jpeg","img/productos/veg_2.jpeg","img/productos/veg_3.jpeg","img/productos/veg_4.jpeg"]
+        },
+        {
+          "nombre": "Torta Hello Kitty",
+          "descripcion": "Ponque húmedo de vino con cubierta en fondant",
+          "fotos": ["img/productos/pastel-1.jpeg","img/productos/pastel-2.jpeg","img/productos/pastel-3.jpeg","img/productos/pastel-4.jpeg"]
+        },
+        {
+          "nombre": "Torta de flores en chantilly",
+          "descripcion": "Masa de vainilla con relleno de crema de naranja!",
+          "fotos": ["img/productos/torta_1.jpeg","img/productos/torta_2.jpeg"]
         }
       ]
     },
@@ -34,9 +44,14 @@
       "nombre": "Brownies",
       "productos": [
         {
-          "nombre": "Brownie clásico",
-          "descripcion": "Intenso en chocolate, con centro húmedo.",
-          "fotos": []
+          "nombre": "Brownie red velvet",
+          "descripcion": " Suaves, húmedos, simplemente deliciosos! Con una capa de chocolate blanco, crema de leche y queso crema",
+          "fotos": ["img/productos/brownie_1.jpeg","img/productos/brownie_2.jpeg"]
+        },
+        {
+          "nombre": "Brownie chocolate real",
+          "descripcion": "Super chocolatosos, melcochudos, crujientes en la superficie!",
+          "fotos": ["img/productos/brownien_1.jpeg","img/productos/brownien_2.jpeg"]
         }
       ]
     },
@@ -44,9 +59,19 @@
       "nombre": "Temporada",
       "productos": [
         {
-          "nombre": "Torta navideña",
-          "descripcion": "Sabores de la época, solo por tiempo limitado.",
-          "fotos": []
+          "nombre": "Galletas de Gengibre",
+          "descripcion": "Crujiente y deliciosa, decoradas a mano. Para compartir en familia, con amigos o para regalar.",
+          "fotos": ["img/productos/nav_1.jpeg"]
+        },
+        {
+          "nombre": "Torta farol en vitral",
+          "descripcion": "Pan de vainilla con relleno de ganache de chocolate! Un lindo detalle para regalar en esta navidad!",
+          "fotos": ["img/productos/nav_2.jpeg"]
+        },
+        {
+          "nombre": "Torta de vela",
+          "descripcion": "Bizcochuelo de Ron con Pasas, relleno y cubierta chantilly, con un rico drip de chocolate blanco!",
+          "fotos": ["img/productos/nav_3.jpeg"]
         }
       ]
     }
